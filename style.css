@@ -1,0 +1,61 @@
+:root{
+  --bg1: #f5f7fa;
+  --bg2: #e6eef8;
+  --accent: #10b981;
+  --panel: #1f2937;
+  --muted: #94a3b8;
+  --tile-brown: #6b3b2b;
+  --tile-dark: #3f2a22;
+  --tile-green: #3d8a6b;
+  --tile-outer: rgba(255,255,255,0.1); 
+}
+html,body{
+  height:100%;
+  margin:0;
+  font-family:"Segoe UI", Roboto, Arial, sans-serif;
+  background: linear-gradient(180deg,#0b1220,#071026);
+  color:#e6eef8;
+}
+.overlay{
+  position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(rgba(1,6,15,0.5), rgba(1,6,15,0.6));
+  z-index:10;
+}
+.overlay .panel{
+  background: linear-gradient(180deg,#0f1724,#0b1320);
+  border-radius:12px; padding:28px 30px; text-align:center;
+  box-shadow: 0 10px 40px rgba(2,6,23,0.7);
+  min-width:320px;
+}
+.overlay h1{ margin:0 0 10px; font-size:28px; color:var(--accent); }
+.overlay p{ margin:0 0 12px; color:var(--muted); }
+.controlsRow{ display:flex; gap:10px; justify-content:center; align-items:center; margin-bottom:12px; color:var(--muted); }
+#startBtn{ background:var(--accent); color:white; border:0; padding:10px 18px; border-radius:8px; font-weight:600; cursor:pointer; }
+.small{ margin-top:10px; color:var(--muted); font-size:13px; }
+#container{
+  display:flex; gap:18px;
+  align-items:center; justify-content:center;
+  padding:28px;
+}
+.side-controls{ display:flex; flex-direction:column; gap:12px; align-items:center; }
+.dir-btn{
+  width:64px; height:64px; border-radius:50%; border:0; background:#0f1724; color:var(--accent);
+  font-size:20px; cursor:pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+}
+.dir-btn:active{ transform:scale(0.95); }
+#game-wrap{ display:flex; flex-direction:column; align-items:center; gap:12px; }
+.hud{ width:100%; display:flex; justify-content:space-between; margin-bottom:6px; font-size:16px; color:var(--muted); width:720px; }
+#gameCanvas{
+  background: linear-gradient(180deg,#ffffff,#f3f4f6);
+  border-radius:8px;
+  box-shadow: 0 8px 40px rgba(2,6,23,0.6), inset 0 0 0 6px rgba(0,0,0,0.03);
+  border: 6px solid rgba(0,0,0,0.12);
+  image-rendering: crisp-edges;
+}
+.hint{ color:var(--muted); font-size:13px; text-align:center; }
+@media (max-width:1000px){
+  #container{ padding:14px; gap:10px; }
+  .hud{ width:360px; }
+  .dir-btn{ width:52px;height:52px; }
+  #gameCanvas{ max-width:360px !important; max-height:360px !important; }
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Snake Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="startOverlay" class="overlay">
+    <div class="panel">
+      <h1>Innocent Snake</h1>
+      <p>Tap any direction to start moving after pressing Start.</p>
+      <div class="controlsRow">
+        <label>Difficulty:</label>
+        <select id="difficulty">
+          <option value="6">Easy</option>
+          <option value="8" selected>Normal</option>
+          <option value="11">Hard</option>
+        </select>
+      </div>
+      <button id="startBtn">Start Game</button>
+      <div class="small">Walls in the middle are deadly. Outer frame wraps around.</div>
+    </div>
+  </div>
+  <div id="container">
+    <div id="left-controls" class="side-controls">
+      <button class="dir-btn" data-dir="up">▲</button>
+      <button class="dir-btn" data-dir="down">▼</button>
+    </div>
+
+    <div id="game-wrap">
+      <div class="hud">
+        <div>Score: <strong id="score">0</strong></div>
+        <div>High: <strong id="highScore">0</strong></div>
+      </div>
+      <canvas id="gameCanvas"></canvas>
+      <div class="hint">Use arrow keys or on-screen buttons (mobile)</div>
+    </div>
+
+    <div id="right-controls" class="side-controls">
+      <button class="dir-btn" data-dir="left">◀</button>
+      <button class="dir-btn" data-dir="right">▶</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
